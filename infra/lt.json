@@ -1,0 +1,94 @@
+{
+    "IamInstanceProfile": {
+        "Name": "{instance_profile_name}"
+    },
+
+    "BlockDeviceMappings": [
+        {
+            "DeviceName": "/dev/sda1",
+            "Ebs": {
+                "Encrypted": true,
+                "DeleteOnTermination": true,
+                "VolumeSize": 8,
+                "VolumeType": "gp3"
+            }
+        }
+    ],
+
+    "NetworkInterfaces": [
+        {
+            "DeviceIndex": 0,
+            "AssociatePublicIpAddress": true,
+            "Groups": [
+                "{sg_id}"
+            ],
+            "DeleteOnTermination": true
+        }
+    ],
+
+    "ImageId": "{ami_id}",
+
+    "InstanceType": "t3.micro",
+
+    "KeyName": "{key_name}",
+
+    "TagSpecifications": [
+        {
+            "ResourceType": "instance",
+            "Tags": [
+                {
+                    "Key": "Name",
+                    "Value": "{project_name}-{env}-instance"
+                },
+                {
+                    "Key": "Environment",
+                    "Value": "{env}"
+                },
+                {
+                    "Key": "Project",
+                    "Value": "{project_name}"
+                }
+            ]
+        },
+        {
+            "ResourceType": "volume",
+            "Tags": [
+                {
+                    "Key": "Name",
+                    "Value": "{project_name}-{env}-volume"
+                },
+                {
+                    "Key": "Environment",
+                    "Value": "{env}"
+                },
+                {
+                    "Key": "Project",
+                    "Value": "{project_name}"
+                }
+            ]
+        },
+        {
+            "ResourceType": "network-interface",
+            "Tags": [
+                {
+                    "Key": "Name",
+                    "Value": "{project_name}-{env}-eni"
+                },
+                {
+                    "Key": "Environment",
+                    "Value": "{env}"
+                },
+                {
+                    "Key": "Project",
+                    "Value": "{project_name}"
+                }
+            ]
+        }
+    ],
+
+    "Monitoring": {
+        "Enabled": true
+    },
+
+    "UserData": "{userdata}"
+}

@@ -1,0 +1,27 @@
+version: 0.2
+
+phases:
+  install:
+    commands:
+      - echo "Installing .NET 6 SDK..."
+      - curl -fsSL https://dot.net/v1/dotnet-install.sh -o /tmp/dotnet-install.sh
+      - bash /tmp/dotnet-install.sh --version 6.0.428 --install-dir /root/.dotnet
+      - export PATH=/root/.dotnet:$PATH
+      - dotnet --version
+
+  build:
+    commands:
+      - echo "Building Application..."
+      - dotnet publish -c Release --self-contained=false --runtime linux-x64 --output publish
+
+  post_build:
+    commands:
+      - echo "Preparing Deployment Artifact..."
+      - cp appspec.yml publish/
+      - cp -r scripts publish/
+
+artifacts:
+  base-directory: publish
+  files:
+    - '**/*'
+  discard-paths: no

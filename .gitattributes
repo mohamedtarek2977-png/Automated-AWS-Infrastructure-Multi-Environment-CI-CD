@@ -1,0 +1,15 @@
+# Default line endings
+* text=auto
+
+# Linux scripts and configuration
+*.sh text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+
+# Binary files
+*.pdf binary
+*.png binary
+*.jpg binary
+*.mp4 binary

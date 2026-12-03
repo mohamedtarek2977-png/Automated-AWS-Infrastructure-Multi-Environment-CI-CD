@@ -1,0 +1,37 @@
+# AWS Credentials
+.aws/
+credentials
+credentials.csv
+
+# Private Keys
+*.pem
+*.key
+*.ppk
+id_rsa
+id_ed25519
+linux_key
+
+# Environment Secrets
+.env
+.env.*
+!.env.example
+
+# .NET Build Files
+bin/
+obj/
+*.dll
+*.exe
+
+# IDE Files
+.vscode/
+.vs/
+.idea/
+*.user
+
+# Logs and Temporary Files
+*.log
+*.tmp
+
+# OS Files
+Thumbs.db
+.DS_Store
